@@ -1,0 +1,265 @@
+import java.util.Scanner;
+import java.util.Random;
+
+public class Main {
+
+    public static void zadanie1() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę całkowitą dodatnią: ");
+        int n = scanner.nextInt();
+        for (int i = 1; i <= n; i += 2) {
+            System.out.print(i + " ");
+        }
+        System.out.println();
+    }
+
+    public static void zadanie2() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę A: ");
+        int A = scanner.nextInt();
+        System.out.print("Podaj liczbę B: ");
+        int B = scanner.nextInt();
+
+        int sum = 0;
+        int i = A;
+        while (i <= B) {
+            sum += i;
+            i++;
+        }
+        System.out.println(sum);
+
+        sum = 0;
+        i = A;
+        do {
+            sum += i;
+            i++;
+        } while (i <= B);
+        System.out.println(sum);
+
+        sum = 0;
+        for (int j = A; j <= B; j++) {
+            sum += j;
+        }
+        System.out.println(sum);
+    }
+
+    public static void zadanie3() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę całkowitą dodatnią n: ");
+        int n = scanner.nextInt();
+        int power = 1;
+        while (power <= n) {
+            System.out.println(power);
+            power *= 2;
+        }
+    }
+
+    public static void zadanie4() {
+        Scanner scanner = new Scanner(System.in);
+        int sum = 0;
+        int num;
+        do {
+            System.out.print("Podaj liczbę (0 kończy wprowadzanie): ");
+            num = scanner.nextInt();
+            sum += num;
+        } while (num != 0);
+        System.out.println("Suma liczb: " + sum);
+    }
+
+    public static void zadanie5() {
+        Scanner scanner = new Scanner(System.in);
+
+        int min = Integer.MAX_VALUE;
+        int max = Integer.MIN_VALUE;
+        int sum = 0;
+        int count = 0;
+        int num;
+
+        System.out.println("Podawaj liczby (0 kończy wprowadzanie): ");
+        while (true) {
+            num = scanner.nextInt();
+            if (num == 0) break;
+
+            sum += num;
+            count++;
+
+            if (num < min) min = num;
+            if (num > max) max = num;
+        }
+        int minMaxSum = min + max;
+        double average = (min + max) / 2.0;
+
+        if (count > 0) {
+            System.out.println("Suma min. i maks.: " + minMaxSum);
+            System.out.println("Średnia min. i maks.: " + average);
+        } else {
+            System.out.println("Brak danych do obliczenia.");
+        }
+    }
+
+
+    public static void zadanie6() {
+        Random random = new Random();
+        int secretNumber = random.nextInt(100) + 1;
+        Scanner scanner = new Scanner(System.in);
+        int guess;
+        System.out.println("Zgadnij liczbę z zakresu 1-100!");
+        while (true) {
+            System.out.print("Podaj swoją liczbę: ");
+            guess = scanner.nextInt();
+            if (guess > secretNumber) {
+                System.out.println("Podałeś za dużą wartość.");
+            } else if (guess < secretNumber) {
+                System.out.println("Podałeś za małą wartość.");
+            } else {
+                System.out.println("Gratulacje! Zgadłeś liczbę.");
+                break;
+            }
+        }
+    }
+
+    public static void zadanie7() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj znak do wypełnienia prostokąta: ");
+        char zn = scanner.next().charAt(0);
+        System.out.print("Podaj współrzędne lewego górnego rogu (x, y) np. 1 1: ");
+        int x = scanner.nextInt();
+        int y = scanner.nextInt();
+        System.out.print("Podaj długości boków prostokąta (a, b) np. 6 4: ");
+        int a = scanner.nextInt();
+        int b = scanner.nextInt();
+
+        for (int i = 1; i <= b; i++) {
+            for (int j = 1; j <= a; j++) {
+                System.out.print(zn);
+            }
+            System.out.println();
+        }
+    }
+
+    public static void zadanie8() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj wysokość choinki: ");
+        int n = scanner.nextInt();
+
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= n - i; j++) {
+                System.out.print(" ");
+            }
+
+            for (int k = 1; k <= (2 * i - 1); k++) {
+                System.out.print("*");
+            }
+
+            System.out.println();
+        }
+    }
+
+
+    public static void zadanie9() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę całkowitą: ");
+        int n = scanner.nextInt();
+        int sum = 0;
+        int evenSum = 0;
+        int oddSum = 0;
+        int evenCount = 0;
+        int oddCount = 0;
+        while (n > 0) {
+            int digit = n % 10;
+            sum += digit;
+            if (digit % 2 == 0) {
+                evenSum += digit;
+                evenCount++;
+            } else {
+                oddSum += digit;
+                oddCount++;
+            }
+            n /= 10;
+        }
+        double evenAverage = evenCount > 0 ? (double) evenSum / evenCount : 0;
+        double oddAverage = oddCount > 0 ? (double) oddSum / oddCount : 0;
+        System.out.println("Suma cyfr: " + sum);
+        System.out.println("Średnia cyfr parzystych: " + evenAverage);
+        System.out.println("Średnia cyfr nieparzystych: " + oddAverage);
+    }
+
+    public static void zadanie10() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę całkowitą: ");
+        int n = scanner.nextInt();
+        System.out.print("Dzielniki liczby " + n + ": ");
+        for (int i = 1; i <= n; i++) {
+            if (n % i == 0) {
+                System.out.print(i + " ");
+            }
+        }
+        System.out.println();
+    }
+
+    public static void zadanie11() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Podaj liczbę całkowitą n (n > 1): ");
+        int n = scanner.nextInt();
+        if (n <= 1) {
+            System.out.println("Liczba musi być większa niż 1.");
+            return;
+        }
+        boolean isPrime = true;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                isPrime = false;
+                break;
+            }
+        }
+        if (isPrime) {
+            System.out.println("Liczba " + n + " jest liczbą pierwszą.");
+        } else {
+            System.out.println("Liczba " + n + " nie jest liczbą pierwszą.");
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Wybierz zadanie (1-11): ");
+        int zadanie = scanner.nextInt();
+
+        switch (zadanie) {
+            case 1:
+                zadanie1();
+                break;
+            case 2:
+                zadanie2();
+                break;
+            case 3:
+                zadanie3();
+                break;
+            case 4:
+                zadanie4();
+                break;
+            case 5:
+                zadanie5();
+                break;
+            case 6:
+                zadanie6();
+                break;
+            case 7:
+                zadanie7();
+                break;
+            case 8:
+                zadanie8();
+                break;
+            case 9:
+                zadanie9();
+                break;
+            case 10:
+                zadanie10();
+                break;
+            case 11:
+                zadanie11();
+                break;
+            default:
+                System.out.println("Nieprawidłowy wybór.");
+        }
+    }
+}
